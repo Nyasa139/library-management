@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.library.frontend.AdminController" styleClass="main-container">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="header">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <Text text="Library Admin" styleClass="title-text-small" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblWelcome" styleClass="user-label" />
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-secondary" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            
+            <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="card">
+                <padding>
+                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                </padding>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="ISBN" />
+                    <TextField fx:id="txtIsbn" promptText="Enter ISBN" styleClass="input-field" />
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Title" />
+                    <TextField fx:id="txtTitle" promptText="Enter Title" styleClass="input-field" />
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Author" />
+                    <TextField fx:id="txtAuthor" promptText="Enter Author" styleClass="input-field" />
+                </VBox>
+                <VBox spacing="5" alignment="BOTTOM_CENTER">
+                    <Label text="" /> <!-- Spacer -->
+                    <Button text="Add Book Catalog" onAction="#handleAddBook" styleClass="btn-primary" />
+                </VBox>
+            </HBox>
+
+            <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="10">
+                <padding>
+                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                </padding>
+                <Text text="Manage Catalog &amp; Issued Books" styleClass="subtitle-text" />
+                <Label fx:id="lblAdminStatus" text="" styleClass="status-label" />
+                
+                <TableView fx:id="tableBooks" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colIsbn" text="ISBN" prefWidth="120" />
+                        <TableColumn fx:id="colTitle" text="Title" prefWidth="200" />
+                        <TableColumn fx:id="colAuthor" text="Author" prefWidth="150" />
+                        <TableColumn fx:id="colAvailable" text="Available?" prefWidth="80" />
+                        <TableColumn fx:id="colBorrowedBy" text="Loaned To" prefWidth="100" />
+                        <TableColumn fx:id="colReturnDate" text="Due Date" prefWidth="100" />
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="Issue to User:" />
+                    <TextField fx:id="txtIssueUsername" promptText="Username" styleClass="input-field" prefWidth="150" />
+                    <Button text="Issue Assigned" onAction="#handleIssueBook" styleClass="btn-primary" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="Remove Selected Catalog Item" onAction="#handleRemoveBook" styleClass="btn-danger" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

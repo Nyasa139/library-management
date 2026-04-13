@@ -1,0 +1,7 @@
+com\library\backend\DatabaseFake$User.class
+com\library\frontend\UserController.class
+com\library\frontend\LoginController.class
+com\library\frontend\App.class
+com\library\backend\DatabaseFake.class
+com\library\frontend\AdminController.class
+com\library\backend\DatabaseFake$Book.class

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.library.frontend.LoginController" styleClass="main-container">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+    </padding>
+
+    <VBox alignment="CENTER" spacing="15.0" styleClass="card" maxWidth="400">
+        <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+        </padding>
+        
+        <Text text="Library System" styleClass="title-text" />
+        <Text text="Please sign in to continue" styleClass="subtitle-text" />
+
+        <VBox spacing="5" styleClass="input-group">
+            <Label text="Username" />
+            <TextField fx:id="txtUsername" promptText="Enter 'admin' or 'user'" styleClass="input-field" />
+        </VBox>
+
+        <VBox spacing="5" styleClass="input-group">
+            <Label text="Password" />
+            <PasswordField fx:id="txtPassword" promptText="Enter your password" styleClass="input-field" />
+            <Label fx:id="lblError" textFill="#e74c3c" styleClass="error-label"/>
+        </VBox>
+
+        <Button text="Sign In" onAction="#handleLogin" styleClass="btn-primary" maxWidth="Infinity" />
+                
+        <Label text="Default Info: user/user123 and admin/admin123" styleClass="hint-label" />
+    </VBox>
+</VBox>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.library.frontend.UserController" styleClass="main-container">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="header">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <Text text="Library Portal" styleClass="title-text-small" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblWelcome" styleClass="user-label" />
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-secondary" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label fx:id="lblStatus" text="Welcome to the library!" styleClass="status-label" />
+
+            <SplitPane dividerPositions="0.5" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                <items>
+                    <!-- Left Side: Available Books -->
+                    <VBox styleClass="card" spacing="15">
+                        <padding>
+                            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                        </padding>
+                        <Text text="Available Catalog" styleClass="subtitle-text" />
+                        <TableView fx:id="tableAvailableBooks" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colAvailIsbn" text="ISBN" prefWidth="100" />
+                                <TableColumn fx:id="colAvailTitle" text="Title" prefWidth="180" />
+                                <TableColumn fx:id="colAvailAuthor" text="Author" prefWidth="130" />
+                            </columns>
+                        </TableView>
+                        <HBox alignment="CENTER_RIGHT">
+                            <Button text="Borrow Catalog Item" onAction="#handleBorrowBook" styleClass="btn-primary" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- Right Side: Borrowed Books -->
+                    <VBox styleClass="card" spacing="15">
+                        <padding>
+                            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                        </padding>
+                        <Text text="My Borrowed Books" styleClass="subtitle-text" />
+                        <TableView fx:id="tableBorrowedBooks" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colBorrIsbn" text="ISBN" prefWidth="100" />
+                                <TableColumn fx:id="colBorrTitle" text="Title" prefWidth="140" />
+                                <TableColumn fx:id="colBorrAuthor" text="Author" prefWidth="90" />
+                                <TableColumn fx:id="colBorrReturn" text="Return By" prefWidth="80" />
+                            </columns>
+                        </TableView>
+                        <HBox alignment="CENTER_RIGHT">
+                            <Button text="Return Book" onAction="#handleReturnBook" styleClass="btn-secondary" />
+                        </HBox>
+                    </VBox>
+                </items>
+            </SplitPane>
+        </VBox>
+    </center>
+</BorderPane>
